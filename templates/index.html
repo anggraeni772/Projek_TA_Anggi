@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Parkir RFID</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 260px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        .pesan {
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sistem Parkir RFID</h1>
+
+    <form method="POST">
+        <input type="text" name="id_card" placeholder="Tempelkan Kartu RFID" required>
+        <br><br>
+        <button type="submit">SCAN KARTU</button>
+    </form>
+
+    <div class="pesan">{{ pesan }}</div>
+
+    <h2>Riwayat Transaksi Parkir</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ID Card</th>
+            <th>Waktu Masuk</th>
+            <th>Waktu Keluar</th>
+            <th>Biaya</th>
+        </tr>
+        {% for t in data %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.id_card }}</td>
+            <td>{{ t.waktu_masuk }}</td>
+            <td>{{ t.waktu_keluar }}</td>
+            <td>{{ t.biaya }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
